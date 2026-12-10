@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive metallic-mean family starts at u = 1. The model allows any real v, and all uses of the sequence’s values are at positive indices.",
+      "clause": "parameter-and-tail-domains",
+      "conclusion": "For each admissible parameter pair and sequence, both floors must agree at every n from one on the same slope-offset line.",
+      "definitions": "The parameter u indexes the metallic mean and v is the real constant term in nu + v. The sequence type is a function from natural indices to real values.",
+      "dependencies": "The binders and guards in the target encode the manuscript’s domains directly. The archived claim uses the same outer quantifiers.",
+      "hypotheses": "The guard on u implements the manuscript’s positive integral domain. An admissible sequence must then satisfy the positive recurrence and the uniform error bound.",
+      "nonvacuity": "The upstream declaration exhibits a sequence satisfying both sequence hypotheses with u = 2 and v = 1, which belong to the formal domains.",
+      "quantifiers": "The outer universal quantifier ranges over positive integral u. For each such u the target quantifies over all real v and all real-valued sequences.",
+      "scope_and_credit": "Fokkink and Joshi state natural u in the p. 19 extension and identify the golden mean as the first metallic mean on p. 20. The model states the positive index convention explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At u = 1 the radical gives the golden mean. The target’s positive-index convention starts at that parameter and the radicand stays positive.",
+      "clause": "metallic-mean",
+      "conclusion": "The same slope multiplies n in the asymptotic premise and in the line inside the integer floor.",
+      "definitions": "The local definition takes the positive root of α² − uα − 1 = 0. Its radicand is the real cast of u squared plus four.",
+      "dependencies": "Mathlib real square root and natural-to-real casting implement the radical. The target defines the quantity directly.",
+      "hypotheses": "The outer guard 1 ≤ u indexes the positive metallic means. Page 19 calls u natural, and the paper calls the golden mean the first metallic mean.",
+      "nonvacuity": "At the admissible parameter u = 2 the slope is 1 + √2, the slope used in the archived positive-tail counterexample.",
+      "quantifiers": "Every positive integer u determines its own slope before the conditional quantification over v and the sequence.",
+      "scope_and_credit": "The metallic-mean characterization appears before Conjecture 20 on p. 18. Fokkink and Joshi use that family again after Equation (14).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square plus one is strictly positive. The definition is therefore valid over the whole parameter domain used in the formal proposition.",
+      "clause": "offset",
+      "conclusion": "The offset serves as the constant term both in the approximation to s_n and in the floor of the same line.",
+      "definitions": "The offset numerator is v times the square of the slope minus the slope. The denominator is its square plus one.",
+      "dependencies": "The local offset uses the locally defined radical slope. The upstream offset uses metallicValue and the same algebraic expression.",
+      "hypotheses": "Page 19 introduces two parameters in the real continued-fraction setting. The formal model allows every real v for which the tail and error hypotheses hold.",
+      "nonvacuity": "The archived counterexample uses an admissible offset of 1/2 when u = 2 and v = 1. The paper’s special case has offset zero.",
+      "quantifiers": "For each positive u and every real v the offset is fixed independently of n and of the chosen positive tail.",
+      "scope_and_credit": "The quotient is specified on p. 19 of Fokkink and Joshi after the recurrence, extending the one-parameter offset on p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first equation is at n = 1, and the next-index positivity makes s_(n+1) a valid denominator at every applicable index.",
+      "clause": "positive-tail-recurrence",
+      "conclusion": "The predicate supplies the admissible sequences for the proposed floor identity. The recurrence itself is imposed on each such sequence.",
+      "definitions": "The recurrence uses n squared divided by s at the next index, added to n times u plus v. The predicate includes strict positivity of every indexed value.",
+      "dependencies": "The frozen recurrence and upstream IsTail have the same binders and equation, with real arithmetic for the tail and natural indexing.",
+      "hypotheses": "The tail predicate is a premise of the floor assertion. Positivity follows the positive-tail setting of Conjecture 20 and the paper’s positive recurrence treatment in Lemma 21.",
+      "nonvacuity": "The pinned private tail_exists declaration supplies a sequence satisfying this predicate at u = 2 and v = 1.",
+      "quantifiers": "Once u, v and s are fixed, each natural n starting at one must satisfy both positive value and the backward recurrence.",
+      "scope_and_credit": "Fokkink and Joshi give the recurrence immediately after Equation (14). Positivity and the recurrence are the frozen model of the source tails.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower index bound keeps n nonzero. Evaluating the inequality at n = 1 gives C ≥ 0, and C = 0 is allowed for an exact line.",
+      "clause": "uniform-asymptotic-error",
+      "conclusion": "The uniform approximation is an antecedent to the floor assertion. The asserted floor equality is required even at the earlier indices.",
+      "definitions": "The absolute difference between s_n and the same slope-offset line is bounded by C divided by the real cast of n.",
+      "dependencies": "The Lean expression uses real absolute value and division, without a separate asymptotics library or positivity assumption on C.",
+      "hypotheses": "The p. 19 order O(1/n) premise is equivalent on the positive integers to this form. Enlarge an eventual constant to bound each of the finitely many earlier n times absolute error.",
+      "nonvacuity": "The fixed declaration result constructs the uniform error witness using metallicValue 2 divided by four for its positive recursive tail.",
+      "quantifiers": "There exists one real C after u, v and s have been fixed, and its bound holds for every natural n at least one.",
+      "scope_and_credit": "The asymptotic order is the condition stated on p. 19, and the frozen manuscript explains its uniform-bound formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality includes n = 1 and uses the ordinary floor at integer arguments. Index zero is outside the domain of the claim.",
+      "clause": "floor-identity",
+      "conclusion": "The registered direction is the affirmative identity. The fixed result derives its negation by a mismatch at index one.",
+      "definitions": "Both sides are integer floors. The left side takes the floor of the tail and the right side takes the floor of the specified line.",
+      "dependencies": "Mathlib supplies integer floor. Verification of the adapter to the fixed TrureTuring declaration uses the topic repository CI.",
+      "hypotheses": "The equality is conditional on the positive recurrence and uniform error hypotheses. It asks for no tail existence or uniqueness assertion.",
+      "nonvacuity": "In the archived counterexample the line at index one has floor 2, and the recurrence and positivity give s_1 > 3.",
+      "quantifiers": "For every allowed u, real v and admissible sequence s, the conclusion is a pointwise equality for every positive n.",
+      "scope_and_credit": "Fokkink and Joshi propose the general floor relation on p. 19 and prove one case in Theorem 24. The TrureTuring refutation concerns the frozen positive recurrence model.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5019db6649372b6f2347fe8b16a5732abb768bfab26efaf6ea7f1048008654c",
+  "repository": "lean4human/L4H-20261210-032639-81C6-FokkinkJoshiContinuedFractionTailBeatty",
+  "reviewer_operation": "site-review-wPP2S05Qh40IksyaA_jpECza5gir2i1IlDVH_bJYlb4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and its definitions and assumptions cover the slope and offset given on pp. 18–19, the recurrence derived from Equation (14), the conditional order O(1/n) and the pointwise floor claim. The Lean statement uses the positive-index metallic-mean convention and states these conditions for every positive recursive tail. The frozen scope treats tails through their recurrence, positivity and asymptotic bound. The infinite continued fraction motivates this model. Convergence of ordinary finite truncations to the witness used by the upstream refutation is a distinct identification beyond this audit. Conjecture 20, the Dumont–Thomas synchronization question and the proved Theorem 24 special case have distinct scopes.",
+  "source_digest": "aaa8c99981af5f6814c07854a85f2fb6ca9241907867bdc7669e8afcdb47e6a4",
+  "target_id": "proposition"
+}

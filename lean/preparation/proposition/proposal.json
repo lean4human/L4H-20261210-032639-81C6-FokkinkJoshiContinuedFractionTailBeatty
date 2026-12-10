@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $u$ be a positive integer and $v$ a real number.",
+      "id": "parameter-and-tail-domains",
+      "lean_fragment": "∀ (u : ℕ), 1 ≤ u → ∀ (v : ℝ) (s : ℕ → ℝ), fokkinkJoshiIsPositiveTail u v s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\alpha=\\frac{u+\\sqrt{u^2+4}}{2},\\qquad",
+      "id": "metallic-mean",
+      "lean_fragment": "((u : ℝ) + Real.sqrt ((u : ℝ) ^ 2 + 4)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\beta=\\frac{v\\alpha^2-\\alpha}{\\alpha^2+1}.",
+      "id": "offset",
+      "lean_fragment": "  (v * fokkinkJoshiTailSlope u ^ 2 - fokkinkJoshiTailSlope u) /\n    (fokkinkJoshiTailSlope u ^ 2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $(s_n)_{n\\ge 1}$ is a sequence of positive real numbers satisfying the tail recurrence of Equation (14)\n\n$$\ns_n=nu+v+\\frac{n^2}{s_{n+1}}\\qquad(n\\ge 1)\n$$",
+      "id": "positive-tail-recurrence",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → 0 < s n ∧ s n = n * u + v + (n : ℝ) ^ 2 / s (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed $u$, $v$ and $(s_n)$, the error hypothesis can be written as the existence of one real $C$ such that $|s_n-(\\alpha n+\\beta)|\\le C/n$ for every $n\\ge 1$.",
+      "id": "uniform-asymptotic-error",
+      "lean_fragment": "(∃ C : ℝ, ∀ n : ℕ, 1 ≤ n →\n      |s n - (fokkinkJoshiTailSlope u * n + fokkinkJoshiTailOffset u v)| ≤ C / n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lfloor s_n\\rfloor=\\lfloor\\alpha n+\\beta\\rfloor\\qquad(n\\ge 1).",
+      "id": "floor-identity",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n      ⌊s n⌋ = ⌊fokkinkJoshiTailSlope u * n + fokkinkJoshiTailOffset u v⌋",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2056391c55b129adf0c6d7bda535fd62b4054e16",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the universal floor identity for the positive recurrence model with a uniform error constant for each tail. The pinned TrureTuring declaration gives a counterexample to that model at u = 2, v = 1 and n = 1.",
+      "credit": "Robbert Fokkink and Gandhar Joshi propose the two-parameter generalization after Equation (14) in arXiv:2507.16956v4. Bosma, Dekking and Steiner posed the one-parameter Conjecture 20 as reproduced on p. 18. Fokkink and Joshi prove the case u = 1, v = 1/φ in Theorem 24. TrureTuring supplies the formal recurrence-model refutation.",
+      "motivation": "Fokkink and Joshi ask whether an error of order 1/n from a line with metallic-mean slope is sufficiently controlled to determine each integer floor.",
+      "statement": "Let $u$ be a positive integer and $v$ a real number. Define the metallic mean $\\alpha$ and offset $\\beta$ by\n\n$$\n\\alpha=\\frac{u+\\sqrt{u^2+4}}{2},\\qquad\n\\beta=\\frac{v\\alpha^2-\\alpha}{\\alpha^2+1}.\n$$\n\nSuppose $(s_n)_{n\\ge 1}$ is a sequence of positive real numbers satisfying the tail recurrence of Equation (14)\n\n$$\ns_n=nu+v+\\frac{n^2}{s_{n+1}}\\qquad(n\\ge 1)\n$$\n\nand that $s_n=\\alpha n+\\beta+O(1/n)$ as $n\\to\\infty$. For every such choice of $u$, $v$ and $(s_n)$, do the floors give the Beatty sequence with slope $\\alpha$ and offset $\\beta$? The proposed identity is\n\n$$\n\\lfloor s_n\\rfloor=\\lfloor\\alpha n+\\beta\\rfloor\\qquad(n\\ge 1).\n$$",
+      "title": "Fokkink–Joshi’s Beatty sequence conjecture for positive continued-fraction tails"
+    },
+    "zh": {
+      "contribution": "Lean 将正尾项递推和对同一尾项数列统一的误差界写成全称取整恒等式的假设。TrureTuring 的固定声明给出该模型在 u = 2、v = 1、n = 1 处的反例。",
+      "credit": "Robbert Fokkink 与 Gandhar Joshi 在 arXiv:2507.16956v4 式（14）后提出双参数推广。单参数的猜想 20 归于 Bosma、Dekking 与 Steiner。定理 24 由 Fokkink 与 Joshi 证明 u = 1、v = 1/φ 的特例。正尾项递推模型的形式化否证归于 TrureTuring。",
+      "motivation": "Fokkink 与 Joshi 询问，尾项相对于金属平均数斜率直线的 1/n 阶误差，是否足以确定每一个下标处的向下取整值。",
+      "statement": "设 $u$ 为正整数，$v$ 为实数。定义金属平均数 $\\alpha$ 和偏移量 $\\beta$ 为\n\n$$\n\\alpha=\\frac{u+\\sqrt{u^2+4}}{2},\\qquad\n\\beta=\\frac{v\\alpha^2-\\alpha}{\\alpha^2+1}.\n$$\n\n设 $(s_n)_{n\\ge 1}$ 是满足式（14）尾项递推的正实数数列\n\n$$\ns_n=nu+v+\\frac{n^2}{s_{n+1}}\\qquad(n\\ge 1)\n$$\n\n且当 $n\\to\\infty$ 时有 $s_n=\\alpha n+\\beta+O(1/n)$。是否对每组这样的 $u$、$v$ 和 $(s_n)$，将尾项向下取整就得到斜率为 $\\alpha$、偏移量为 $\\beta$ 的 Beatty 数列？猜想中的等式为\n\n$$\n\\lfloor s_n\\rfloor=\\lfloor\\alpha n+\\beta\\rfloor\\qquad(n\\ge 1)\n$$",
+      "title": "Fokkink–Joshi 关于正连分数尾项的 Beatty 数列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-032639-81C6-FokkinkJoshiContinuedFractionTailBeatty",
+  "review_scope": {
+    "boundary_cases": "There is a floor obligation at n = 1. The value at index zero is immaterial. The guard on u specifies the positive metallic-mean family, and positivity at n + 1 precludes division by zero in the recurrence.",
+    "correspondence": {
+      "conclusion": "The two integer floors agree at every positive index under those hypotheses. The target embeds the affirmative universal assertion for which a proof or a refutation can be submitted.",
+      "correspondence": "The local slope, offset and positive tail definitions supply the objects of the manuscript. The existential error bound corresponds to the big-O premise on the positive integers because finitely many initial errors can be absorbed into the constant.",
+      "definitions": "The metallic mean is the positive root of the metallic-mean equation on p. 18 with u as its index. The offset quotient and the direction of the backward tail recurrence agree with the p. 19 formulas.",
+      "hypotheses": "The frozen manuscript adopts positive integral u, arbitrary real v and real tails positive at all indices from one. For each admissible sequence the asymptotic premise becomes a single real error constant uniform in n.",
+      "reviewer": "site-review-wPP2S05Qh40IksyaA_jpECza5gir2i1IlDVH_bJYlb4",
+      "scope": "This registration covers the explicitly stated positive recurrence model. The paper introduces the tails of an infinite continued fraction. Relating a positive recursive tail to limits of ordinary finite truncations requires a separate identification.",
+      "source_statement": "The p. 19 paragraph following Equation (14) in arXiv:2507.16956v4 proposes that the rounded down tails give the Beatty sequence with the specified slope and offset, subject to the stated asymptotic premise."
+    },
+    "dependencies": "The target imports Mathlib for real square root, absolute value and integer floor. The separate proof candidate imports the pinned TrureTuring refutation. Comparator and elaboration are handled by the service and topic CI.",
+    "domains": "Lean uses one-based natural indices guarded by 1 ≤ n, a natural u guarded by 1 ≤ u, real v and real sequence values. The two floor expressions have integer values.",
+    "nonvacuity": "The fixed TrureTuring source supplies a positive recursive tail and one error constant at u = 2 and v = 1. The original paper also proves a separate special case at u = 1 and v = 1/φ.",
+    "preparer": "site-publication-2056391c55b129adf0c6d7bda535fd62b4054e16",
+    "reviewer": "site-review-wPP2S05Qh40IksyaA_jpECza5gir2i1IlDVH_bJYlb4",
+    "source_sha256": "aaa8c99981af5f6814c07854a85f2fb6ca9241907867bdc7669e8afcdb47e6a4",
+    "target_digest": "9482f8e30bfa8bc6142ceb27f296885dc8ffa4393de7c336b570e1ce9f8c256c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robbert Fokkink",
+      "Gandhar Joshi"
+    ],
+    "locator": "§4, “Iterated function sequences”, p. 19, Equation (14) and the paragraph beginning “The generalization of Conjecture 20 then says”.",
+    "path": "README.md",
+    "prior_credit": "Fokkink and Joshi extend Bosma, Dekking and Steiner’s Conjecture 20 to the two-parameter family in Equation (14). Their Theorem 24 proves the special case u = 1 and v = 1/φ, where φ is the golden ratio. The fixed TrureTuring result refutes the universal positive-tail recurrence formulation at u = 2, v = 1 and n = 1.\n\nFokkink 与 Joshi 将 Bosma、Dekking 和 Steiner 的猜想 20 推广到式（14）的双参数族。原文定理 24 证明了 u = 1、v = 1/φ 的特例，其中 φ 为黄金比。TrureTuring 的固定声明在 u = 2、v = 1、n = 1 处否证正尾项递推模型的全称命题。",
+    "revision": "2056391c55b129adf0c6d7bda535fd62b4054e16",
+    "sha256": "aaa8c99981af5f6814c07854a85f2fb6ca9241907867bdc7669e8afcdb47e6a4"
+  },
+  "source_digest": "aaa8c99981af5f6814c07854a85f2fb6ca9241907867bdc7669e8afcdb47e6a4",
+  "sources": {
+    "README.md": {
+      "sha256": "aaa8c99981af5f6814c07854a85f2fb6ca9241907867bdc7669e8afcdb47e6a4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The metallic mean indexed by u. -/\nnoncomputable def fokkinkJoshiTailSlope (u : ℕ) : ℝ :=\n  ((u : ℝ) + Real.sqrt ((u : ℝ) ^ 2 + 4)) / 2\n\n/-- The offset of the asymptotic line. -/\nnoncomputable def fokkinkJoshiTailOffset (u : ℕ) (v : ℝ) : ℝ :=\n  (v * fokkinkJoshiTailSlope u ^ 2 - fokkinkJoshiTailSlope u) /\n    (fokkinkJoshiTailSlope u ^ 2 + 1)\n\n/-- The positive-tail recurrence of Equation (14), indexed from one. -/\ndef fokkinkJoshiIsPositiveTail (u : ℕ) (v : ℝ) (s : ℕ → ℝ) : Prop :=\n  ∀ n : ℕ, 1 ≤ n → 0 < s n ∧ s n = n * u + v + (n : ℝ) ^ 2 / s (n + 1)\n\n/-- The two-parameter generalization on page 19 of arXiv:2507.16956v4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (u : ℕ), 1 ≤ u → ∀ (v : ℝ) (s : ℕ → ℝ), fokkinkJoshiIsPositiveTail u v s →\n    (∃ C : ℝ, ∀ n : ℕ, 1 ≤ n →\n      |s n - (fokkinkJoshiTailSlope u * n + fokkinkJoshiTailOffset u v)| ≤ C / n) →\n    ∀ n : ℕ, 1 ≤ n →\n      ⌊s n⌋ = ⌊fokkinkJoshiTailSlope u * n + fokkinkJoshiTailOffset u v⌋\n",
+    "state": "preparing",
+    "target_digest": "9482f8e30bfa8bc6142ceb27f296885dc8ffa4393de7c336b570e1ce9f8c256c"
+  },
+  "target_id": "proposition"
+}
