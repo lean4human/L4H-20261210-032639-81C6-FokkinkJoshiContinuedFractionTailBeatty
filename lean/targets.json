@@ -24,6 +24,30 @@
           "value": "该猜想问，尾项与金属平均数所给直线之间的 $O(1/n)$ 误差界，能否确定每个下标处精确的向下取整值。"
         }
       },
+      "review": {
+        "boundary_cases": "There is a floor obligation at n = 1. The value at index zero is immaterial. The guard on u specifies the positive metallic-mean family, and positivity at n + 1 precludes division by zero in the recurrence.",
+        "correspondence": {
+          "conclusion": "The two integer floors agree at every positive index under those hypotheses. The target embeds the affirmative universal assertion for which a proof or a refutation can be submitted.",
+          "correspondence": "The local slope, offset and positive tail definitions supply the objects of the manuscript. The existential error bound corresponds to the big-O premise on the positive integers because finitely many initial errors can be absorbed into the constant.",
+          "definitions": "The metallic mean is the positive root of the metallic-mean equation on p. 18 with u as its index. The offset quotient and the direction of the backward tail recurrence agree with the p. 19 formulas.",
+          "hypotheses": "The frozen manuscript adopts positive integral u, arbitrary real v and real tails positive at all indices from one. For each admissible sequence the asymptotic premise becomes a single real error constant uniform in n.",
+          "reviewer": "site-review-wPP2S05Qh40IksyaA_jpECza5gir2i1IlDVH_bJYlb4",
+          "scope": "This registration covers the explicitly stated positive recurrence model. The paper introduces the tails of an infinite continued fraction. Relating a positive recursive tail to limits of ordinary finite truncations requires a separate identification.",
+          "source_statement": "The p. 19 paragraph following Equation (14) in arXiv:2507.16956v4 proposes that the rounded down tails give the Beatty sequence with the specified slope and offset, subject to the stated asymptotic premise."
+        },
+        "dependencies": "The target imports Mathlib for real square root, absolute value and integer floor. The separate proof candidate imports the pinned TrureTuring refutation. Comparator and elaboration are handled by the service and topic CI.",
+        "domains": "Lean uses one-based natural indices guarded by 1 ≤ n, a natural u guarded by 1 ≤ u, real v and real sequence values. The two floor expressions have integer values.",
+        "evidence": {
+          "audit_sha256": "e935faf26cd78c444f71fdc283c4e3f8cc58998433f1390cf5733f1e85bec4b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5019db6649372b6f2347fe8b16a5732abb768bfab26efaf6ea7f1048008654c"
+        },
+        "nonvacuity": "The fixed TrureTuring source supplies a positive recursive tail and one error constant at u = 2 and v = 1. The original paper also proves a separate special case at u = 1 and v = 1/φ.",
+        "preparer": "site-publication-2056391c55b129adf0c6d7bda535fd62b4054e16",
+        "reviewer": "site-review-wPP2S05Qh40IksyaA_jpECza5gir2i1IlDVH_bJYlb4",
+        "source_sha256": "aaa8c99981af5f6814c07854a85f2fb6ca9241907867bdc7669e8afcdb47e6a4",
+        "target_digest": "9482f8e30bfa8bc6142ceb27f296885dc8ffa4393de7c336b570e1ce9f8c256c"
+      },
       "source": {
         "authors": [
           "Robbert Fokkink",
@@ -35,7 +59,7 @@
         "revision": "2056391c55b129adf0c6d7bda535fd62b4054e16",
         "sha256": "aaa8c99981af5f6814c07854a85f2fb6ca9241907867bdc7669e8afcdb47e6a4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9482f8e30bfa8bc6142ceb27f296885dc8ffa4393de7c336b570e1ce9f8c256c"
     }
   }
