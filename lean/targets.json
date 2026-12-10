@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-032639-81C6-FokkinkJoshiContinuedFractionTailBeatty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $u$ be a positive integer and $v$ a real number. Define the metallic mean $\\alpha$ and offset $\\beta$ by\n\n$$\n\\alpha=\\frac{u+\\sqrt{u^2+4}}{2},\\qquad\n\\beta=\\frac{v\\alpha^2-\\alpha}{\\alpha^2+1}.\n$$\n\nSuppose $(s_n)_{n\\ge 1}$ is a sequence of positive real numbers satisfying the tail recurrence of Equation (14)\n\n$$\ns_n=nu+v+\\frac{n^2}{s_{n+1}}\\qquad(n\\ge 1)\n$$\n\nand that $s_n=\\alpha n+\\beta+O(1/n)$ as $n\\to\\infty$. For every such choice of $u$, $v$ and $(s_n)$, do the floors give the Beatty sequence with slope $\\alpha$ and offset $\\beta$? The proposed identity is\n\n$$\n\\lfloor s_n\\rfloor=\\lfloor\\alpha n+\\beta\\rfloor\\qquad(n\\ge 1).\n$$",
+          "title": "Fokkink–Joshi’s Beatty sequence conjecture for positive continued-fraction tails",
+          "value": "The conjecture asks whether the $O(1/n)$ approximation to a metallic-mean line determines the exact integer floors of the tails at every index."
+        },
+        "zh": {
+          "statement": "设 $u$ 为正整数，$v$ 为实数。定义金属平均数 $\\alpha$ 和偏移量 $\\beta$ 为\n\n$$\n\\alpha=\\frac{u+\\sqrt{u^2+4}}{2},\\qquad\n\\beta=\\frac{v\\alpha^2-\\alpha}{\\alpha^2+1}.\n$$\n\n设 $(s_n)_{n\\ge 1}$ 是满足式（14）尾项递推的正实数数列\n\n$$\ns_n=nu+v+\\frac{n^2}{s_{n+1}}\\qquad(n\\ge 1)\n$$\n\n且当 $n\\to\\infty$ 时有 $s_n=\\alpha n+\\beta+O(1/n)$。是否对每组这样的 $u$、$v$ 和 $(s_n)$，将尾项向下取整就得到斜率为 $\\alpha$、偏移量为 $\\beta$ 的 Beatty 数列？猜想中的等式为\n\n$$\n\\lfloor s_n\\rfloor=\\lfloor\\alpha n+\\beta\\rfloor\\qquad(n\\ge 1)\n$$",
+          "title": "Fokkink–Joshi 关于正连分数尾项的 Beatty 数列猜想",
+          "value": "该猜想问，尾项与金属平均数所给直线之间的 $O(1/n)$ 误差界，能否确定每个下标处精确的向下取整值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robbert Fokkink",
+          "Gandhar Joshi"
+        ],
+        "locator": "§4, “Iterated function sequences”, p. 19, Equation (14) and the paragraph beginning “The generalization of Conjecture 20 then says”.",
+        "path": "README.md",
+        "prior_credit": "Fokkink and Joshi extend Bosma, Dekking and Steiner’s Conjecture 20 to the two-parameter family in Equation (14). Their Theorem 24 proves the special case u = 1 and v = 1/φ, where φ is the golden ratio. The fixed TrureTuring result refutes the universal positive-tail recurrence formulation at u = 2, v = 1 and n = 1.\n\nFokkink 与 Joshi 将 Bosma、Dekking 和 Steiner 的猜想 20 推广到式（14）的双参数族。原文定理 24 证明了 u = 1、v = 1/φ 的特例，其中 φ 为黄金比。TrureTuring 的固定声明在 u = 2、v = 1、n = 1 处否证正尾项递推模型的全称命题。",
+        "revision": "2056391c55b129adf0c6d7bda535fd62b4054e16",
+        "sha256": "aaa8c99981af5f6814c07854a85f2fb6ca9241907867bdc7669e8afcdb47e6a4"
+      },
+      "state": "preparing",
+      "target_digest": "9482f8e30bfa8bc6142ceb27f296885dc8ffa4393de7c336b570e1ce9f8c256c"
+    }
+  }
 }
